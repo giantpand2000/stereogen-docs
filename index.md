@@ -10,6 +10,8 @@ StereoGen creates single-image stereograms from a depth map and a texture.
 Image processing happens locally on your computer; no account is required.
 
 - [Get StereoGen from Microsoft Store](https://apps.microsoft.com/detail/9N7Q261JQW8C)
+- [What’s new in StereoGen 0.2.0]({{ site.baseurl }}/releases/0.2.0/)
+- [StereoGen 0.2.0 更新说明（简体中文）]({{ site.baseurl }}/releases/0.2.0/zh-CN/)
 - [English user guide]({{ site.baseurl }}/guide/en-US/)
 - [简体中文用户指南]({{ site.baseurl }}/guide/zh-CN/)
 - [带轮廓的三维立体图简易教程]({{ site.baseurl }}/tutorials/outline-stereogram/)

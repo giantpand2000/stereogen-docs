@@ -1,0 +1,34 @@
+---
+layout: page
+title: StereoGen 0.2.0 Release Notes
+permalink: /releases/0.2.0/
+lang: en-US
+---
+
+# StereoGen 0.2.0 Release Notes
+
+StereoGen 0.2.0 is a Microsoft Store feature update centered on the focused
+Depth Map → Texture → Stereogram workflow.
+
+## New in this release
+
+- An expanded Depth Map sidebar can generate depth from text, built-in shapes,
+  and OBJ/GLB/GLTF models, with geometry, canvas, depth-range, and blur controls.
+- An expanded Texture sidebar adds configurable random-dot textures and preset
+  scatter textures with multi-element, distribution, transform, and color controls.
+- A viewing-setup calculator derives Parallax, Depth factor, and perspective
+  Curve `k` from screen DPI, eye separation, viewing distance, and near/far depth.
+- Linear and perspective convex depth mappings are available; `k` changes the
+  intermediate-depth curvature while preserving the endpoints.
+- Sidebar parameters, live previews, and reroll behavior have been refined and
+  are retained locally.
+
+## Release scope
+
+The Microsoft Store 0.2.0 build does not include node-graph editing or node-graph
+evaluation. Node-graph work remains on the main development line; this release
+focuses on a fuller and more stable single-image workflow. Symmetric Constraints
+and Symmetric Mapped Texture are also excluded; older test settings migrate to
+Modern and Mapped Texture respectively.
+
+The application version is `0.2.0`; the Microsoft Store package version is `1.2.0.0`.

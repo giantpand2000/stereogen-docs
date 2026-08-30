@@ -5,6 +5,8 @@ information, screenshots, and test images.
 
 - [English user guide](user-guide.en-US.md)
 - [简体中文用户指南](user-guide.zh-CN.md)
+- [StereoGen 0.2.0 release notes](release-notes-0.2.0.en-US.md)
+- [StereoGen 0.2.0 更新说明](release-notes-0.2.0.zh-CN.md)
 - [带轮廓的三维立体图简易教程](tutorial-outline.zh-CN.md)
 - [带皮肤的三维立体图简易教程](tutorial-skinned.zh-CN.md)
 - [Privacy policy](privacy-policy.md)
@@ -23,6 +25,7 @@ Copyright © 2026 Lan Fan. All rights reserved.
 - `index.md` — website landing page
 - `user-guide.en-US.md` — English user guide
 - `user-guide.zh-CN.md` — Simplified Chinese user guide
+- `release-notes-0.2.0.en-US.md` / `.zh-CN.md` — Microsoft Store 0.2.0 release notes
 - `tutorial-outline.zh-CN.md` — outline-stereogram tutorial in Simplified Chinese
 - `tutorial-skinned.zh-CN.md` — skinned-stereogram tutorial in Simplified Chinese
 - `tutorials/outline/` — tutorial script, source images, results, and screenshots

@@ -69,6 +69,23 @@ Outputs can be saved as PNG or JPEG. Use PNG when transparency must be retained.
 For a first test, use [`depth-map.png`]({{ site.baseurl }}/test-assets/depth-map.png)
 and [`texture.png`]({{ site.baseurl }}/test-assets/texture.png) from this repository.
 
+## Generating inputs inside the app
+
+Version 0.2.0 expands the configuration panels beside the Depth Map and Texture tabs:
+
+- The **Depth Map panel** can generate a depth map from text, built-in geometric
+  shapes, or an OBJ/GLB/GLTF model. Controls cover font and style, extrusion,
+  bevel, rotation, margin, blur, depth range, canvas size, and background depth.
+- The **Random Texture panel** creates black-and-white, grayscale, color, or
+  palette dot textures with density, dot size, color, contrast, saturation, and seed controls.
+- The **Preset Scatter panel** mixes botanical, coral, feather, ink, and other
+  supplied elements. It provides distribution, density, spacing, scale, rotation,
+  opacity, flip, and color-randomization controls.
+
+Panel settings are retained locally. Use Reroll to select a new random seed.
+Generated inputs enter the current single-image workflow directly, without an
+intermediate save step.
+
 ## Render algorithms
 
 | Algorithm | When to use it |
@@ -114,6 +131,16 @@ forcing focus for long periods. Stop and rest if you experience eye discomfort.
 
 Use **Reset to defaults** to restore render settings. Options are stored locally
 in the application configuration directory for the next launch.
+
+### Computing a perspective curve from viewing conditions
+
+Expand **Compute from viewing setup…** in General options and enter screen DPI,
+eye separation, viewing distance, far depth, and near depth. StereoGen calculates
+Parallax, Depth factor, perspective Curve `k`, and the far/near separation for
+that physical setup. Select **Apply to options** to apply all three render values.
+
+This calculator is new in 0.2.0. It does not alter the input images; it translates
+physical viewing geometry into render parameters.
 
 ### Parallax, Depth factor, and S
 
