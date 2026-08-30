@@ -16,6 +16,10 @@ Depth Map → Texture → Stereogram workflow.
   and OBJ/GLB/GLTF models, with geometry, canvas, depth-range, and blur controls.
 - An expanded Texture sidebar adds configurable random-dot textures and preset
   scatter textures with multi-element, distribution, transform, and color controls.
+- When the current depth map was generated from a 3D model, a Model tab can
+  output a perfectly aligned transparent outline or material image. Position,
+  rotation, and canvas settings stay on the Depth Map tab; the Texture tab only
+  exposes outline styling or flat/model-texture material choices.
 - A viewing-setup calculator derives Parallax, Depth factor, and perspective
   Curve `k` from screen DPI, eye separation, viewing distance, and near/far depth.
 - Linear and perspective convex depth mappings are available; `k` changes the

@@ -10,6 +10,8 @@ Microsoft Store listing. They must not be copied into the MSIX package's
 
 > Expanded Depth Map and Texture sidebars now generate text/shape/model depth
 > maps, random-dot textures, and configurable preset scatter textures. A new
+> model-texture tab can reuse model depth settings to output aligned transparent
+> outlines or flat/textured materials. A new
 > viewing-setup calculator derives Parallax, Depth factor, and perspective Curve
 > k from physical viewing conditions. This Store build focuses on the streamlined
 > single-image workflow and does not include node-graph editing/evaluation or the
@@ -18,6 +20,7 @@ Microsoft Store listing. They must not be copied into the MSIX package's
 **zh-CN**
 
 > 深度图与纹理侧栏现可生成文字/形状/模型深度图、随机点阵纹理和可配置的预设散射纹理。
+> 模型纹理页签可复用模型深度设置，直接输出对齐的透明轮廓或平面色/模型贴图材质图。
 > 新增观看条件计算器，可根据实际观看条件计算视差、深度系数与透视曲线 k。本商店版本聚焦于
 > 简洁的单图工作流，不包含节点图编辑、节点图计算和实验性对称渲染模式。
 

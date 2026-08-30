@@ -81,6 +81,11 @@ Version 0.2.0 expands the configuration panels beside the Depth Map and Texture 
 - The **Preset Scatter panel** mixes botanical, coral, feather, ink, and other
   supplied elements. It provides distribution, density, spacing, scale, rotation,
   opacity, flip, and color-randomization controls.
+- After the current depth map is generated from a 3D model, a **Model** tab
+  appears in the Texture panel. It inherits the model, rotation, placement, and
+  canvas from the Depth Map panel and exposes only non-depth output settings:
+  transparent outline thickness/color, a flat material color, or the model's own
+  texture with a fallback color. The result stays pixel-aligned with the depth map.
 
 Panel settings are retained locally. Use Reroll to select a new random seed.
 Generated inputs enter the current single-image workflow directly, without an
