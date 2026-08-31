@@ -233,16 +233,18 @@ for placing a Mapped Texture result over a regular stereogram is:
 
 1. Generate the first result, open **Layers**, and choose **Keep Current**.
 2. Change the depth map, texture, or algorithm and generate the other layer.
-3. Open **Layers** again, choose the retained layer, top image, and opacity,
-   then click **Composite Result**.
+3. Open **Layers** again, arrange the layers from top to bottom, enable the
+   layers you need, set each Alpha value, and click **Composite**.
 
 The app keeps up to four layers in memory and does not write them to disk when
 it exits. **Open Image…** can add any user-selected image with matching
 dimensions. The popover distinguishes Exact, Geometry, and Size-only matches.
 A Geometry match may use a different depth map; a Size-only match can still be
 composited, but stereo alignment is not guaranteed. Different image dimensions
-are rejected. The composite becomes the current result and can be composited
-again or exported with **Save As…**.
+are rejected. The Current placeholder remains stable until the next generation,
+so order and Alpha can be adjusted repeatedly without stacking the previous
+composite again. Export the result with **Save As…**, or retain it as a new
+layer labeled Composite.
 
 ## Language
 
