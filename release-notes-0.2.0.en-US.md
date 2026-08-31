@@ -24,6 +24,10 @@ Depth Map → Texture → Stereogram workflow.
   Curve `k` from screen DPI, eye separation, viewing distance, and near/far depth.
 - Linear and perspective convex depth mappings are available; `k` changes the
   intermediate-depth curvature while preserving the endpoints.
+- The Stereogram result toolbar adds simple layer compositing. Keep a result in
+  memory or open an equal-size image, then choose the top layer and opacity for
+  alpha compositing. Matching stereo geometry may use different depth maps for
+  layered-depth effects.
 - Sidebar parameters, live previews, and reroll behavior have been refined and
   are retained locally.
 

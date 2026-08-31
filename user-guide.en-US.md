@@ -222,8 +222,27 @@ Mapped Texture test.
 - **100%** displays actual pixels.
 - **Fit** fits the image inside the current window.
 - **Save As…** saves the most recently generated result.
+- **Layers** keeps the current result or opens an image for alpha compositing.
 
 Preview zoom does not change the exported image dimensions.
+
+### Compositing result layers
+
+The **Layers** popover is in the Stereogram preview toolbar. A typical workflow
+for placing a Mapped Texture result over a regular stereogram is:
+
+1. Generate the first result, open **Layers**, and choose **Keep Current**.
+2. Change the depth map, texture, or algorithm and generate the other layer.
+3. Open **Layers** again, choose the retained layer, top image, and opacity,
+   then click **Composite Result**.
+
+The app keeps up to four layers in memory and does not write them to disk when
+it exits. **Open Image…** can add any user-selected image with matching
+dimensions. The popover distinguishes Exact, Geometry, and Size-only matches.
+A Geometry match may use a different depth map; a Size-only match can still be
+composited, but stereo alignment is not guaranteed. Different image dimensions
+are rejected. The composite becomes the current result and can be composited
+again or exported with **Save As…**.
 
 ## Language
 
