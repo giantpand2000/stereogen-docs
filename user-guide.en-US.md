@@ -236,6 +236,11 @@ for placing a Mapped Texture result over a regular stereogram is:
 3. Open **Layers** again, arrange the layers from top to bottom, enable the
    layers you need, set each Alpha value, and click **Composite**.
 
+Composition follows the list strictly from top to bottom: the first row starts
+the result, and each following row is applied over the accumulated image. The
+Current placeholder is at the bottom by default; new layers are inserted just
+above it, and every row can still be reordered with the arrow buttons.
+
 The app keeps up to four layers in memory and does not write them to disk when
 it exits. **Open Image…** can add any user-selected image with matching
 dimensions. The popover distinguishes Exact, Geometry, and Size-only matches.
