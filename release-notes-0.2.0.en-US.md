@@ -16,6 +16,8 @@ Depth Map → Texture → Stereogram workflow.
   and OBJ/GLB/GLTF models, with geometry, canvas, depth-range, and blur controls.
 - An expanded Texture sidebar adds configurable random-dot textures and preset
   scatter textures with multi-element, distribution, transform, and color controls.
+  Each successful built-in texture generation selects its compatible renderer
+  once: Modern for Random/Scatter and Mapped Texture for Model output.
 - When the current depth map was generated from a 3D model, a Model tab can
   output a perfectly aligned transparent outline or material image. Position,
   rotation, and canvas settings stay on the Depth Map tab; the Texture tab only

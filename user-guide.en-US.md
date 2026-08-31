@@ -91,6 +91,12 @@ Panel settings are retained locally. Use Reroll to select a new random seed.
 Generated inputs enter the current single-image workflow directly, without an
 intermediate save step.
 
+When a built-in texture is successfully generated and committed to the Texture
+slot, the app selects the compatible render algorithm for that event: **Modern**
+for Random or Scatter, and **Mapped Texture** for Model outline/material output.
+This is not a persistent binding. You may select another algorithm afterward;
+the automatic choice runs again only after another successful texture generation.
+
 ## Render algorithms
 
 | Algorithm | When to use it |
