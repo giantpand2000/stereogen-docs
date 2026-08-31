@@ -241,6 +241,12 @@ the result, and each following row is applied over the accumulated image. The
 Current placeholder is at the bottom by default; new layers are inserted just
 above it, and every row can still be reordered with the arrow buttons.
 
+After **Keep Current** is used on a regular Stereogram or Mapped Texture result,
+the identical Current placeholder is removed to avoid showing the same image
+twice; it returns after the next generation. When the preview is already a
+composite, the button reads **Keep Result** and retains a new Composite-labeled
+layer without removing the original base placeholder.
+
 The app keeps up to four layers in memory and does not write them to disk when
 it exits. **Open Image…** can add any user-selected image with matching
 dimensions. The popover distinguishes Exact, Geometry, and Size-only matches.
