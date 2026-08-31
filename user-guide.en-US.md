@@ -234,12 +234,17 @@ for placing a Mapped Texture result over a regular stereogram is:
 1. Generate the first result, open **Layers**, and choose **Keep Current**.
 2. Change the depth map, texture, or algorithm and generate the other layer.
 3. Open **Layers** again, arrange the layers from top to bottom, enable the
-   layers you need, set each Alpha value, and click **Composite**.
+   layers you need, set each Blend and Alpha value, and click **Composite**.
 
 Composition follows the list strictly from top to bottom: the first row starts
 the result, and each following row is applied over the accumulated image. The
 Current placeholder is at the bottom by default; new layers are inserted just
 above it, and every row can still be reordered with the arrow buttons.
+
+Each enabled layer supports Normal, Multiply, Screen, Overlay, Darken, Lighten,
+and Difference blending. These use Web/W3C-style channel compositing. The first
+row starts on a transparent canvas, and each following row is added with its
+selected mode.
 
 After **Keep Current** is used on a regular Stereogram or Mapped Texture result,
 the identical Current placeholder is removed to avoid showing the same image

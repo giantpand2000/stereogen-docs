@@ -26,8 +26,9 @@ Depth Map → Texture → Stereogram workflow.
   intermediate-depth curvature while preserving the endpoints.
 - The Stereogram result toolbar adds a simple layer stack. Arrange the Current
   placeholder with up to four retained or external layers, enable the layers
-  you need, set Alpha independently, and composite them in one pass. Matching
-  stereo geometry may use different depth maps for layered-depth effects.
+  you need, set Alpha and a standard blend mode independently, and composite
+  them in one pass. Matching stereo geometry may use different depth maps for
+  layered-depth effects.
 - Sidebar parameters, live previews, and reroll behavior have been refined and
   are retained locally.
 
