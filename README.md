@@ -30,6 +30,7 @@ Copyright © 2026 Lan Fan. All rights reserved.
 - `tutorial-skinned.zh-CN.md` — skinned-stereogram tutorial in Simplified Chinese
 - `tutorials/outline/` — tutorial script, source images, results, and screenshots
 - `tutorials/skinned/` — source images, results, and screenshots for the skinned-stereogram tutorial
+- `tutorials/0.2.0/assets/app/{outline,skinned}/` — separate Windows screenshot sequences for the 0.2.0 outline and skinned tutorials
 - `privacy-policy.md` — public privacy statement
 - `store-listing/` — customer-visible Microsoft Store screenshots
 - `test-assets/` — sample images for learning and certification testing

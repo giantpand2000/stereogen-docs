@@ -12,8 +12,9 @@ Depth Map → Texture → Stereogram workflow.
 
 ## New in this release
 
-- An expanded Depth Map sidebar can generate depth from text, built-in shapes,
-  and OBJ/GLB/GLTF models, with geometry, canvas, depth-range, and blur controls.
+- An expanded Depth Map sidebar can extrude text into a mesh, use built-in
+  geometric meshes, or generate depth from external OBJ/GLB/GLTF models, with
+  geometry, canvas, depth-range, and blur controls.
 - An expanded Texture sidebar adds configurable random-dot textures and preset
   scatter textures with multi-element, distribution, transform, and color controls.
   Each successful built-in texture generation selects its compatible renderer
@@ -34,12 +35,36 @@ Depth Map → Texture → Stereogram workflow.
 - Sidebar parameters, live previews, and reroll behavior have been refined and
   are retained locally.
 
-## Release scope
+## Workflow at a glance
 
-The Microsoft Store 0.2.0 build does not include node-graph editing or node-graph
-evaluation. Node-graph work remains on the main development line; this release
-focuses on a fuller and more stable single-image workflow. Symmetric Constraints
-and Symmetric Mapped Texture are also excluded; older test settings migrate to
-Modern and Mapped Texture respectively.
+Version 0.2.0 no longer requires every intermediate image to be prepared in a
+separate program. Text, built-in geometric meshes, and external OBJ/GLB/GLTF
+models can generate depth directly. The same model can then produce a strictly
+aligned outline, flat fill, or textured material render.
+
+![Generating depth from a built-in geometric mesh]({{ site.baseurl }}/store-listing/en-US/screenshots/06-shape-depth.png)
+
+![Rendering a transparent outline from the current model]({{ site.baseurl }}/store-listing/en-US/screenshots/07-model-outline.png)
+
+The Texture sidebar also includes Random color presets and Scatter textures that
+combine up to four built-in elements.
+
+![Scatter Texture settings]({{ site.baseurl }}/store-listing/en-US/screenshots/05-scatter-texture.png)
+
+Regular stereograms and mapped-texture results can be retained in the in-memory
+layer stack, arranged in calculation order, assigned independent Blend and Alpha
+settings, and composited into a new result. The built-in stack is intended for a
+small number of quick layers. Exporting to Krita, Photoshop, or another editor
+remains a supported advanced workflow for masks, local edits, unlimited layers,
+and persistent intermediate files.
+
+![Arranging a base stereogram and mapped-texture overlay inside the app]({{ site.baseurl }}/store-listing/en-US/screenshots/04-layer-stack.png)
+
+![The composited result]({{ site.baseurl }}/store-listing/en-US/screenshots/03-composite-result.png)
+
+Perspective Curve `k` can be entered directly or derived from screen DPI, eye
+separation, viewing distance, and the near/far depths.
+
+## Version information
 
 The application version is `0.2.0`; the Microsoft Store package version is `1.2.0.0`.

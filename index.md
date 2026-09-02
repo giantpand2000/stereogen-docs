@@ -9,6 +9,11 @@ permalink: /
 StereoGen creates single-image stereograms from a depth map and a texture.
 Image processing happens locally on your computer; no account is required.
 
+Version 0.2.0 can generate depth from text, built-in geometry, or external 3D
+models; create random, scatter, outline, flat-fill, and model-texture inputs;
+calculate perspective Curve `k` from viewing geometry; and composite a small
+result-layer stack without leaving the app.
+
 - [Get StereoGen from Microsoft Store](https://apps.microsoft.com/detail/9N7Q261JQW8C)
 - [What’s new in StereoGen 0.2.0]({{ site.baseurl }}/releases/0.2.0/)
 - [StereoGen 0.2.0 更新说明（简体中文）]({{ site.baseurl }}/releases/0.2.0/zh-CN/)
@@ -17,6 +22,8 @@ Image processing happens locally on your computer; no account is required.
 - [带轮廓的三维立体图简易教程]({{ site.baseurl }}/tutorials/outline-stereogram/)
 - [带皮肤的三维立体图简易教程]({{ site.baseurl }}/tutorials/skinned-stereogram/)
 - [Privacy policy]({{ site.baseurl }}/privacy-policy/)
+
+![StereoGen 0.2.0 model-texture workflow]({{ site.baseurl }}/store-listing/en-US/screenshots/03-composite-result.png)
 
 ## Test images
 

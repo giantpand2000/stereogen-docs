@@ -12,7 +12,7 @@ StereoGen is a desktop application for creating single-image stereograms
 your computer. No account is required, and the app does not upload your input
 images or results to the developer's servers.
 
-![A single-image stereogram generated with the Modern algorithm]({{ site.baseurl }}/store-listing/en-US/screenshots/01-modern-stereogram-light.png)
+![A single-image stereogram generated with the Modern algorithm]({{ site.baseurl }}/store-listing/en-US/screenshots/01-stereogram.png)
 
 *A single-image stereogram generated with the Modern algorithm.*
 
@@ -39,13 +39,13 @@ the depth map and the second becomes the texture.
 
 ### Interface examples
 
-![Inspecting an input image in the Depth Map tab]({{ site.baseurl }}/store-listing/en-US/screenshots/03-depth-map-light.png)
+![Generating a depth map from a built-in shape]({{ site.baseurl }}/store-listing/en-US/screenshots/06-shape-depth.png)
 
-*Step 1: load and inspect the depth map.*
+*The Depth Map tab can open an image or generate depth from text, shapes, and models.*
 
-![Inspecting an input image in the Texture tab]({{ site.baseurl }}/store-listing/en-US/screenshots/04-texture-light.png)
+![Generating a preset scatter texture]({{ site.baseurl }}/store-listing/en-US/screenshots/05-scatter-texture.png)
 
-*Step 2: load the texture that controls the visual style.*
+*The Texture tab can open an image or generate Random, Scatter, and Model inputs.*
 
 ## Preparing input images
 
@@ -71,11 +71,14 @@ and [`texture.png`]({{ site.baseurl }}/test-assets/texture.png) from this reposi
 
 ## Generating inputs inside the app
 
-Version 0.2.0 expands the configuration panels beside the Depth Map and Texture tabs:
+Version 0.2.0 expands the configuration panels beside the Depth Map and Texture
+tabs. A straightforward piece can now stay inside StereoGen from model input and
+depth/appearance rendering through final composition:
 
-- The **Depth Map panel** can generate a depth map from text, built-in geometric
-  shapes, or an OBJ/GLB/GLTF model. Controls cover font and style, extrusion,
-  bevel, rotation, margin, blur, depth range, canvas size, and background depth.
+- The **Depth Map panel** can extrude text into a mesh, use a built-in geometric
+  mesh, or load an external OBJ/GLB/GLTF model. Controls cover font and style,
+  extrusion, bevel, rotation, margin, blur, depth range, canvas size, and
+  background depth.
 - The **Random Texture panel** creates black-and-white, grayscale, color, or
   palette dot textures with density, dot size, color, contrast, saturation, and seed controls.
 - The **Preset Scatter panel** mixes botanical, coral, feather, ink, and other
@@ -86,6 +89,23 @@ Version 0.2.0 expands the configuration panels beside the Depth Map and Texture 
   canvas from the Depth Map panel and exposes only non-depth output settings:
   transparent outline thickness/color, a flat material color, or the model's own
   texture with a fallback color. The result stays pixel-aligned with the depth map.
+
+![Generating depth from a built-in geometric mesh]({{ site.baseurl }}/store-listing/en-US/screenshots/06-shape-depth.png)
+
+*External models, text, and built-in shapes share the same placement, depth, and
+canvas controls. The example model file is not distributed with the documentation.*
+
+![Generating a transparent outline from the current model]({{ site.baseurl }}/store-listing/en-US/screenshots/07-model-outline.png)
+
+*The Model tab can render a transparent outline that remains strictly aligned
+with the generated depth map.*
+
+![Elements and distribution controls in the Scatter panel]({{ site.baseurl }}/store-listing/en-US/screenshots/05-scatter-texture.png)
+
+*Model material output can use a flat color or the GLB base-color texture, with
+a fallback color for faces that have no material data. Random provides multiple
+color schemes, while Scatter can combine up to four built-in elements under
+shared distribution and variation controls.*
 
 Panel settings are retained locally. Use Reroll to select a new random seed.
 Generated inputs enter the current single-image workflow directly, without an
@@ -153,6 +173,9 @@ that physical setup. Select **Apply to options** to apply all three render value
 This calculator is new in 0.2.0. It does not alter the input images; it translates
 physical viewing geometry into render parameters.
 
+Perspective Convex mapping and the viewing calculator use the same near/far
+stereo geometry.
+
 ### Parallax, Depth factor, and S
 
 StereoGen uses `S` for the **maximum pixel displacement** from the far endpoint
@@ -214,11 +237,11 @@ The depth map and texture must have exactly the same pixel dimensions.
 Use [`material-map.png`]({{ site.baseurl }}/test-assets/material-map.png) for a
 Mapped Texture test.
 
-![Transparent texture input used by the Mapped Texture example]({{ site.baseurl }}/store-listing/en-US/screenshots/05-mapped-texture-source-dark.png)
+![Transparent model outline used as a Mapped Texture input]({{ site.baseurl }}/store-listing/en-US/screenshots/07-model-outline.png)
 
-*The transparent texture input used by the Mapped Texture example.*
+*A transparent model outline suitable for Mapped Texture input.*
 
-![Mapped Texture result with a transparent background]({{ site.baseurl }}/store-listing/en-US/screenshots/02-mapped-texture-dark.png)
+![Mapped Texture result with a transparent background]({{ site.baseurl }}/store-listing/en-US/screenshots/02-mapped-texture.png)
 
 *A Mapped Texture result; transparent areas appear over the checkerboard.*
 
@@ -247,6 +270,16 @@ the result, and each following row is applied over the accumulated image. The
 Current placeholder is at the bottom by default; new layers are inserted just
 above it, and every row can still be reordered with the arrow buttons.
 
+To place an outline or model material over a base stereogram, put the **base
+stereogram in the first row** and the mapped-texture overlay in a later row, then
+adjust the overlay Alpha. The list represents calculation order; it is not the
+traditional visual stack in which the topmost row is painted last.
+
+![Arranging and adjusting two result layers]({{ site.baseurl }}/store-listing/en-US/screenshots/04-layer-stack.png)
+
+*This example starts with the base stereogram and then applies the retained
+Mapped Texture result.*
+
 Each enabled layer supports Normal, Multiply, Screen, Overlay, Darken, Lighten,
 and Difference blending. These use Web/W3C-style channel compositing. The first
 row starts on a transparent canvas, and each following row is added with its
@@ -268,9 +301,23 @@ so order and Alpha can be adjusted repeatedly without stacking the previous
 composite again. Export the result with **Save As…**, or retain it as a new
 layer labeled Composite.
 
+![A mapped texture and base stereogram composited inside the app]({{ site.baseurl }}/store-listing/en-US/screenshots/03-composite-result.png)
+
+*Simple overlays can be completed in StereoGen. Export PNG layers to Krita,
+Photoshop, or another editor when you need masks, local adjustments, or an
+unlimited persistent layer stack.*
+
 ## Language
 
-In **Options → Interface**, select **Auto (system)**, **English**, or **中文**.
+Open the top-left **StereoGen application menu → Settings…**, then choose an
+option under **General → Language**:
+
+- **Auto (system)**
+- **English**
+- **中文**
+
+The change applies immediately and is saved automatically with the other global
+preferences.
 
 ## Troubleshooting
 

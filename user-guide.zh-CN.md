@@ -10,7 +10,7 @@ lang: zh-CN
 StereoGen 是一个从深度图和纹理生成单图立体画（autostereogram）的桌面应用。
 生成过程完全在本机完成，不需要账号，也不会把输入图片或结果上传到开发者的服务器。
 
-![使用现代算法生成的单图立体画]({{ site.baseurl }}/store-listing/zh-CN/screenshots/01-modern-stereogram-light.png)
+![使用现代算法生成的单图立体画]({{ site.baseurl }}/store-listing/zh-CN/screenshots/01-stereogram.png)
 
 *使用“现代”算法生成的单图立体画。*
 
@@ -39,13 +39,13 @@ StereoGen 是一个从深度图和纹理生成单图立体画（autostereogram�
 
 ### 操作界面示例
 
-![在深度图标签页中检查输入图片]({{ site.baseurl }}/store-listing/zh-CN/screenshots/03-depth-map-light.png)
+![在深度图标签页中生成内置形状深度图]({{ site.baseurl }}/store-listing/zh-CN/screenshots/06-shape-depth.png)
 
-*第一步：加载并检查深度图。*
+*“深度图”标签页既可以打开图片，也可以从文字、形状和模型生成深度。*
 
-![在纹理标签页中检查输入图片]({{ site.baseurl }}/store-listing/zh-CN/screenshots/04-texture-light.png)
+![在纹理标签页中生成预设散布纹理]({{ site.baseurl }}/store-listing/zh-CN/screenshots/05-scatter-texture.png)
 
-*第二步：加载决定画面风格的纹理。*
+*“纹理”标签页既可以打开图片，也可以生成随机点、散布和模型输入。*
 
 ## 准备输入图片
 
@@ -69,10 +69,12 @@ StereoGen 是一个从深度图和纹理生成单图立体画（autostereogram�
 
 ## 在应用内生成输入图
 
-除了打开已有图片，0.2.0 还增强了“深度图”和“纹理”标签页右侧的配置面板：
+除了打开已有图片，0.2.0 还增强了“深度图”和“纹理”标签页右侧的配置面板。简单作品从
+建模输入、深度与外观渲染到最终合成都可以留在 StereoGen 内完成：
 
-- **深度图面板**可以从文字、内置几何形状或 OBJ/GLB/GLTF 三维模型生成深度图，
-  并可调整字体与样式、挤出和倒角、旋转、边距、模糊、深度范围、画布大小与背景深度。
+- **深度图面板**可以把文字挤出为 Mesh，也可以使用内置几何 Mesh，或载入
+  OBJ/GLB/GLTF 外部模型来生成深度图。面板可调整字体与样式、挤出和倒角、旋转、边距、
+  模糊、深度范围、画布大小与背景深度。
 - **随机纹理面板**可以生成黑白、灰度、彩色或调色板点阵纹理，并调整密度、点大小、
   颜色、对比度、饱和度和随机种子。
 - **预设散射纹理面板**可以混合植物、珊瑚、羽毛、墨迹等预设元素，并调整分布方式、
@@ -81,6 +83,19 @@ StereoGen 是一个从深度图和纹理生成单图立体画（autostereogram�
   模型、旋转、定位和画布，只配置非深度输出：可以生成透明背景的轮廓图并设置粗细与颜色，
   也可以生成平面颜色材质图，或读取模型自带贴图并设置缺省颜色。输出与深度图尺寸和构图
   完全一致，适合直接用于映射纹理流程。
+
+![从内置几何 Mesh 生成深度图]({{ site.baseurl }}/store-listing/zh-CN/screenshots/06-shape-depth.png)
+
+*外部模型、文字和内置形状共用同一套定位、深度与画布设置。示例模型文件不随文档分发。*
+
+![从当前模型生成透明轮廓图]({{ site.baseurl }}/store-listing/zh-CN/screenshots/07-model-outline.png)
+
+*模型页签可以直接输出与深度图严格对齐的透明轮廓。*
+
+![散布纹理的元素与分布设置]({{ site.baseurl }}/store-listing/zh-CN/screenshots/05-scatter-texture.png)
+
+*模型材质输出可以使用纯色或 GLB 基础色贴图；随机点提供多组配色；散布纹理可从内置
+元素中组合最多四种，并统一设置分布与变化。*
 
 面板参数会在本机保留。点击重新随机可换一组随机种子；生成的深度图或纹理会直接进入
 当前单图工作流，不需要先保存为中间文件。
@@ -139,6 +154,8 @@ StereoGen 是一个从深度图和纹理生成单图立体画（autostereogram�
 
 这是 0.2.0 新增的辅助计算功能。它不会改变输入图片，只用于把实际观看几何转换成渲染参数。
 
+透视凸曲线和观看条件计算器使用同一组远近端几何参数。
+
 ### 视差、深度系数与 S
 
 StereoGen 内部用 `S` 表示从最远端到最近端的**最大像素位移量**，也就是
@@ -193,11 +210,11 @@ near separation = 100 - 34.65 = 65.35 px
 文档仓库中的 [`material-map.png`]({{ site.baseurl }}/test-assets/material-map.png)
 可用于映射纹理测试。
 
-![映射纹理模式使用的透明纹理输入]({{ site.baseurl }}/store-listing/zh-CN/screenshots/05-mapped-texture-source-dark.png)
+![映射纹理模式使用的透明模型轮廓]({{ site.baseurl }}/store-listing/zh-CN/screenshots/07-model-outline.png)
 
-*映射纹理示例所使用的透明纹理输入。*
+*可用作映射纹理输入的透明模型轮廓。*
 
-![映射纹理模式生成的透明背景结果]({{ site.baseurl }}/store-listing/zh-CN/screenshots/02-mapped-texture-dark.png)
+![映射纹理模式生成的透明背景结果]({{ site.baseurl }}/store-listing/zh-CN/screenshots/02-mapped-texture.png)
 
 *映射纹理模式的生成结果；透明区域以棋盘格显示。*
 
@@ -223,6 +240,14 @@ near separation = 100 - 34.65 = 65.35 px
 合成严格按照列表从上到下执行：第一行作为起点，后续每一行依次覆盖到累计结果上。当前
 占位默认位于最下方；新增图层插入到它前面，所有图层仍可用箭头重新排序。
 
+因此要把轮廓或模型贴图覆盖到基础立体图上，应把**基础立体图放在第一行**，把需要覆盖的
+映射纹理层放在后面的行，再调整映射层 Alpha。这里的列表描述的是计算顺序，不是传统绘图
+软件中“最上方图层最后覆盖”的视觉堆叠方向。
+
+![在结果工具栏中排列并调整两个图层]({{ site.baseurl }}/store-listing/zh-CN/screenshots/04-layer-stack.png)
+
+*本例先放入基础立体图，再加入暂存的纹理映射结果。*
+
 每个启用图层支持正常、正片叠底、滤色、叠加、变暗、变亮和差值混合。这些方式采用与
 Web/W3C 图像合成一致的通道计算；最上方第一层从透明画布开始，后续层按所选方式依次加入。
 
@@ -237,13 +262,20 @@ Web/W3C 图像合成一致的通道计算；最上方第一层从透明画布开
 和 Alpha，不会把上一次合成重复叠加。合成结果可使用 **另存为…** 导出，也可暂存为带有
 “合成图”标签的新图层。
 
+![在应用内完成的映射纹理与基础立体图合成结果]({{ site.baseurl }}/store-listing/zh-CN/screenshots/03-composite-result.png)
+
+*简单叠加可以直接在应用内完成；需要蒙版、局部调整或不限数量图层时，仍可导出 PNG 到
+Krita、Photoshop 等图像编辑器继续处理。*
+
 ## 语言
 
-在“选项”底部的“界面”区域选择：
+打开左上角的 **StereoGen 应用菜单 → 设置…**，然后在 **通用 → 语言** 中选择：
 
 - **跟随系统**
 - **English**
 - **中文**
+
+语言修改会立即应用，并随其他全局配置自动保存。
 
 ## 常见问题
 

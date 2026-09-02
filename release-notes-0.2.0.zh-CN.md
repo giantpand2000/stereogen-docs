@@ -12,8 +12,8 @@ StereoGen 0.2.0 是 Microsoft Store 版本的一次功能更新，继续采用�
 
 ## 新功能
 
-- 增强深度图侧栏：可从文字、内置形状和 OBJ/GLB/GLTF 模型生成深度图，并调整几何、
-  画布、深度范围和边缘模糊。
+- 增强深度图侧栏：可把文字挤出为 Mesh，也可使用内置几何 Mesh，或从
+  OBJ/GLB/GLTF 外部模型生成深度图，并调整几何、画布、深度范围和边缘模糊。
 - 增强纹理侧栏：新增可配置的随机点阵纹理，以及带多元素混合、分布和颜色变化控制的
   预设散射纹理。内置纹理成功生成时会单次选择匹配的渲染算法：随机点/散布使用“现代”，
   模型纹理使用“映射纹理”。
@@ -28,10 +28,30 @@ StereoGen 0.2.0 是 Microsoft Store 版本的一次功能更新，继续采用�
   制作分层效果。
 - 改进侧栏参数的本机保存、实时预览与重新随机工作流。
 
-## 此版本的范围
+## 新工作流一览
 
-Microsoft Store 0.2.0 不包含节点图编辑与节点图计算功能。节点图仍在主线开发中，本版本
-聚焦于更完整、更稳定的单图工作流。“对称约束”和“对称约束纹理映射”也不包含在本次
-商店发布中；旧测试配置会分别迁移到“现代”和“映射纹理”。
+0.2.0 不再要求用户预先准备所有中间图片。文字、内置几何 Mesh 和外部 OBJ/GLB/GLTF
+模型都可以直接生成深度图；同一模型还能继续输出严格对齐的轮廓、纯色填充或贴图渲染图。
+
+![从内置几何 Mesh 生成深度图]({{ site.baseurl }}/store-listing/zh-CN/screenshots/06-shape-depth.png)
+
+![从当前模型输出透明轮廓图]({{ site.baseurl }}/store-listing/zh-CN/screenshots/07-model-outline.png)
+
+纹理侧栏还提供随机点配色预设，以及可混合最多四种内置元素的散布纹理。
+
+![散布纹理设置]({{ site.baseurl }}/store-listing/zh-CN/screenshots/05-scatter-texture.png)
+
+普通立体图与映射纹理结果可以暂存在内存图层栈中，按计算顺序排列并分别设置混合方式和
+Alpha，再直接合成为新的结果。应用内图层栈适合快速完成少量图层；导出到 Krita、Photoshop
+等工具的旧流程仍然有效，并继续适合蒙版、局部调整、不限数量图层和长期保存中间文件等
+高级自定义工作。
+
+![在应用内排列基础立体图与纹理映射层]({{ site.baseurl }}/store-listing/zh-CN/screenshots/04-layer-stack.png)
+
+![应用内合成结果]({{ site.baseurl }}/store-listing/zh-CN/screenshots/03-composite-result.png)
+
+透视凸曲线的 `k` 既可以直接设置，也可以由屏幕 DPI、眼间距、观察距离以及远近深度换算。
+
+## 版本信息
 
 应用版本为 `0.2.0`，Microsoft Store 包版本为 `1.2.0.0`。
